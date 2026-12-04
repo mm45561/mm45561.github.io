@@ -345,6 +345,7 @@ const skills=[
 document.getElementById('skl').innerHTML=skills.map(([h,l])=>`<div class="sk"><h3>${h}</h3><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
 const gal=[
+ ["p"],
  ["i","hygi-rail-sensors","Hygi-Rail robot","Section view with UV-C lamps and IR sensors","fit"],
  ["i","hygi-rail-alerts","Hygi-Rail phone alerts","Blynk notifications: end of rail reached, hand detected and UVC paused"],
  ["i","mody-cad-1","Mody desktop robot","Enclosure assembly in SolidWorks","fit"],
@@ -353,7 +354,6 @@ const gal=[
  ["i","genel-pcb-layout","General-purpose PCB","Routed layout, bottom overlay","fit"],
  ["i","genel-pcb-top","General-purpose PCB","3D top view in Altium Designer","fit"],
  ["i","kam-guide","KAM guide","Question-led navigation on kamoffice.com"],
- ["p"],
  ["v","mts-sorter","Intralogistics line, MTS Mekatronik","Parcel sorter at the Hanlı unit, observed during the internship"],
  ["v","robotic_hand","Robotic hand prototype","Arm with ultrasonic sensors and articulated fingers"]];
 const g=document.getElementById('gal');
