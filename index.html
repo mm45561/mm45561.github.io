@@ -111,6 +111,7 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .tags span{font-size:13px;border:1px solid color-mix(in srgb,var(--bg) 35%,var(--ink));padding:2px 8px;border-radius:3px;white-space:nowrap}
 .metric{color:var(--orange);font-weight:600}
+.btr{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}.btr dt{font:600 13px/1.6 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}.btr dd{margin:0;color:color-mix(in srgb,var(--bg) 85%,var(--ink))}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px}
 .sk{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
 .sk h3{font-size:20px}
@@ -138,16 +139,16 @@ footer .cta.alt{color:#fff;border-color:#fff}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>M. Alshujaa</b><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>M. Alshujaa</b><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></div></nav>
 
 <header class="band"><div class="wrap hero">
   <div>
     <h1>Mohammed Abdo Mohammed Musleh Alshujaa</h1>
-    <div class="role">Mechatronics Engineering student · Industrial automation, PLC/SCADA, robotics</div>
+    <div class="role">Mechatronics Engineering Student · Robotics, CAD, and Industrial Automation</div>
     <p class="lead">Final-year mechatronics engineering student at Sakarya University of Applied Sciences. At MTS Mekatronik, I program Siemens S7-1200 PLCs in TIA Portal V21, verify WinCC Unified SCADA screens, and test PLC-to-SCADA data exchange over OPC UA. I gained one year of robotics and power electronics project experience at ALQUANIX.</p>
     <p class="lead">My projects include autonomous mobile robots, PCB design, and a ball-balancing robot capstone combining SolidWorks CAD, computer vision, and feedback control. I led a student AI program and served as Sakarya representative and intercity coordinator for Vision 4.0.</p>
     <div class="contact"><span>Sakarya, Türkiye</span><span>+90 534 822 5426</span><a href="mailto:mohammedabdoalshujaa@gmail.com">mohammedabdoalshujaa@gmail.com</a><a href="https://github.com/mm45561">github.com/mm45561</a></div>
-    <div class="ctas"><a class="cta" href="#contact">Get in touch</a><a class="cta alt" href="#projects">See projects</a></div>
+    <div class="ctas"><a class="cta" href="#contact">Get in touch</a><a class="cta alt" href="#projects">See projects</a><a class="cta alt" href="https://mm45561.github.io/Mohammed_Alshujaa_CV.pdf" target="_blank" rel="noopener">English CV (PDF)</a></div>
   </div>
   <img class="portrait photo" src="media/portrait.webp" alt="Portrait of Mohammed Abdo Mohammed Musleh Alshujaa">
 </div></header>
@@ -159,7 +160,7 @@ footer .cta.alt{color:#fff;border-color:#fff}
   <div class="figs">
     <div><strong>123</strong><span>ladder networks migrated from Schneider Premium to S7-1200</span></div>
     <div><strong>24</strong><span>SCADA issues documented (13 chemical, 11 chlorine unit)</span></div>
-    <div><strong>≈1 cm</strong><span>AMR docking position error, under 0.3° heading</span></div>
+    <div><strong>≈1 cm</strong><span>AMR docking position error in simulation, under 0.3° heading</span></div>
     <div><strong>4</strong><span>PCB revisions for the Mody desktop robot</span></div>
   </div>
 </div></section>
@@ -209,6 +210,21 @@ footer .cta.alt{color:#fff;border-color:#fff}
 <section class="band projects" id="projects"><div class="wrap">
   <div class="sec-head"><h2>Selected engineering projects</h2><p class="lead">Simulation, control, hardware design and web development, shown with demo videos and design files.</p></div>
   <div class="pgrid">
+    <article class="proj">
+      <div class="media"><video src="media/amr.mp4" poster="media/amr.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo video"></video></div>
+      <div class="body"><h3>GTP AMR Fleet</h3>
+        <dl class="btr"><dt>Built</dt><dd>Task and station allocation in Python for three AMRs in Gazebo, and the OpenPLC and FUXA link over Modbus TCP.</dd><dt>Tested</dt><dd>The allocation logic with pytest, and AprilTag docking in simulation.</dd><dt>Result</dt><dd class="metric">≈1 cm position error, &lt;0.3° heading error in simulated docking</dd></dl>
+        <div class="tags"><span>ROS 2</span><span>Nav2</span><span>Gazebo</span><span>OpenPLC</span><span>FUXA</span><span>pytest</span></div>
+        <a href="https://github.com/mm45561/AMR-gtp-fleet" style="color:var(--orange)">View the repository on GitHub</a>
+      </div>
+    </article>
+    <article class="proj">
+      <div class="media duo"><video src="media/balanc_ball.mp4" poster="media/balanc_ball.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo video"></video><video src="media/ballance_ball_vid2.mp4" poster="media/ballance_ball_vid2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo video"></video></div>
+      <div class="body"><h3>3-RRS Parallel Ball-Balancing Robot</h3>
+        <p>Capstone project, in progress. Derived the platform’s inverse kinematics, redesigned the servo mounts in SolidWorks, and developed OpenCV ball tracking and PID-based control on a Raspberry Pi 5.</p>
+        <div class="tags"><span>Inverse kinematics</span><span>SolidWorks</span><span>OpenCV</span><span>PID</span><span>Raspberry Pi 5</span></div>
+      </div>
+    </article>
     <article class="proj wide">
       <div class="media" style="background:#fff"><img src="media/hygi-rail.webp" alt="CAD model of the Hygi-Rail robot mounted on a handrail, with its distance sensors, switch and charging input labelled" style="object-fit:contain"></div>
       <div class="body"><h3>Hygi-Rail · Autonomous UVC Handrail Disinfection Robot</h3>
@@ -217,22 +233,6 @@ footer .cta.alt{color:#fff;border-color:#fff}
         <p>The robot travels along handrails in malls, hospitals and public buildings and disinfects them with UVC light, without contact. Drive wheels with stabilizing wheels keep it on metal rails of 4–6 cm diameter, and end-of-rail sensors make it reverse automatically.</p>
         <p>Safety is layered: VL53L1X time-of-flight, ultrasonic and IR sensors switch the UVC module off within milliseconds when a hand or person is detected. An ESP32 runs the system and sends status, battery and error alerts over Wi-Fi.</p>
         <div class="tags"><span>ESP32</span><span>UVC</span><span>VL53L1X ToF</span><span>Ultrasonic and IR sensors</span><span>DC motors</span><span>Wi-Fi alerts</span><span>Li-ion power</span><span>CAD design</span></div>
-      </div>
-    </article>
-    <article class="proj">
-      <div class="media"><video src="media/amr.mp4" poster="media/amr.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo video"></video></div>
-      <div class="body"><h3>GTP AMR Fleet</h3>
-        <p>Developed task and station allocation in Python for three AMRs in Gazebo and tested the allocation logic with pytest. Integrated OpenPLC and FUXA over Modbus TCP.</p>
-        <p class="metric">≈1 cm position error, &lt;0.3° heading error in simulated AprilTag docking</p>
-        <div class="tags"><span>ROS 2</span><span>Nav2</span><span>Gazebo</span><span>OpenPLC</span><span>FUXA</span><span>pytest</span></div>
-        <a href="https://github.com/mm45561" style="color:var(--orange)">On GitHub</a>
-      </div>
-    </article>
-    <article class="proj">
-      <div class="media duo"><video src="media/balanc_ball.mp4" poster="media/balanc_ball.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo video"></video><video src="media/ballance_ball_vid2.mp4" poster="media/ballance_ball_vid2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo video"></video></div>
-      <div class="body"><h3>3-RRS Parallel Ball-Balancing Robot</h3>
-        <p>Capstone project, in progress. Derived the platform’s inverse kinematics, redesigned the servo mounts in SolidWorks, and developed OpenCV ball tracking and PID-based control on a Raspberry Pi 5.</p>
-        <div class="tags"><span>Inverse kinematics</span><span>SolidWorks</span><span>OpenCV</span><span>PID</span><span>Raspberry Pi 5</span></div>
       </div>
     </article>
     <article class="proj">
@@ -251,9 +251,9 @@ footer .cta.alt{color:#fff;border-color:#fff}
       </div>
     </article>
     <article class="proj wide">
-      <div class="media"><img src="media/genel-pcb-real.webp" alt="The finished general-purpose PCB powered on, its LCD showing Mohammed Alshujaa and student number G210104593"></div>
+      <div class="media"><img src="media/genel-pcb-real.webp" alt="The finished general-purpose PCB powered on, its LCD showing his name"></div>
       <div class="body"><h3>Genel Amaçlı PCB (General-Purpose PCB)</h3>
-        <p>Fourth-year assignment for the Industrial Circuit Design (Endüstriyel Devre Tasarımı) course at Sakarya University of Applied Sciences. Designed in Altium Designer with Akram Al Qasemi; both names are on the silkscreen, next to the university logo. The board was manufactured and tested: its LCD shows his name and student number.</p>
+        <p>Fourth-year assignment for the Industrial Circuit Design (Endüstriyel Devre Tasarımı) course at Sakarya University of Applied Sciences. Designed in Altium Designer with Akram Al Qasemi; both names are on the silkscreen, next to the university logo. The board was manufactured and tested: its LCD shows his name.</p>
         <p>One side carries a 16-pin LCD header and four push buttons. The other carries the main controller, a crystal, a reset button, box headers and a power stage with a TO-263 regulator and an inductor.</p>
         <div class="tags"><span>Altium Designer</span><span>Multilayer PCB</span><span>Routing</span><span>3D layout</span><span>Industrial Circuit Design</span></div>
       </div>
@@ -354,6 +354,7 @@ const gal=[
  ["i","genel-pcb-top","General-purpose PCB","3D top view in Altium Designer","fit"],
  ["i","kam-guide","KAM guide","Question-led navigation on kamoffice.com"],
  ["p"],
+ ["v","mts-sorter","Intralogistics line, MTS Mekatronik","Parcel sorter at the Hanlı unit, observed during the internship"],
  ["v","robotic_hand","Robotic hand prototype","Arm with ultrasonic sensors and articulated fingers"]];
 const g=document.getElementById('gal');
 g.innerHTML=gal.map(([t,n,h,c,f])=>t=="p"?`<figure><div class="press"><strong>Vision 4.0 AI Forum in the news</strong><span>Belqees covered the forum, sponsored by the Tawakkol Karman Foundation.</span><a href="https://www.facebook.com/share/v/17CXgnFGaW/">Watch the TV report</a></div><figcaption><b>Sakarya · Kocaeli, 2025</b>Press coverage</figcaption></figure>`:`<figure><div class="media${f?" fit":""}">${t=="v"?`<video src="media/${n}.mp4" poster="media/${n}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${h}"></video>`:`<img src="media/${n}.webp" alt="${h}">`}</div><figcaption><b>${h}</b>${c}</figcaption></figure>`).join('');
