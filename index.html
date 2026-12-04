@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohammed Alshujaa Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal engineering portfolio for recruiters and scholarship panels, confident and precise
+   IDEA a P&ID / SCADA process drawing: career as a process line, each role an ISA instrument bubble
+   PICTURE full-width process line with flowing medium through tagged stations, 2019 to graduation
+   COLOUR white drawing paper, near-black ink, process blue #0b5cd6 for flow, safety orange #ff5a1f as the one accent
+   TYPE Barlow Condensed 700 (DIN-like industrial lettering) + Barlow
+   LAYOUT laptop: name and profile across the top with portrait slot right, process line full width beneath; phone: stacked, line turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1317);--paper:light-dark(#f3f5f7,#141c22);--ink:light-dark(#111a22,#e8eef2);--mute:light-dark(#4d5a64,#9fb0bb);--line:light-dark(#c9d2d9,#2a3740);--blue:light-dark(#0b5cd6,#5b9cff);--orange:#ff5a1f;--bluef:light-dark(#e6efff,#13243d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,76px)}
+h2{font-size:clamp(32px,4vw,46px);margin-bottom:8px}
+h3{font-size:24px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+img{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;font-size:17px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--blue)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:clamp(24px,4vw,56px);align-items:end}
+.role{font-family:"Barlow Condensed",sans-serif;font-size:clamp(20px,2.4vw,26px);font-weight:600;color:var(--blue);margin:10px 0 16px}
+.contact{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-weight:500}
+.contact span,.contact a{white-space:nowrap}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--orange);color:#111;font-weight:600;text-decoration:none;border-radius:4px}
+.cta.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.slot{position:relative;display:grid;place-items:center;text-align:center;gap:6px;border:1.5px dashed var(--line);background:repeating-linear-gradient(135deg,var(--paper) 0 10px,transparent 10px 20px);color:var(--mute);font-size:14px;padding:16px;border-radius:6px}
+.slot svg{width:44px;height:44px;stroke:var(--mute);fill:none;stroke-width:1.5}
+.slot b{color:var(--ink);font-weight:600}
+.portrait{aspect-ratio:4/5}
+.photo{display:block;width:100%;object-fit:cover;object-position:50% 20%;border-radius:6px;background:#fff;border:1px solid var(--line)}
+.process{background:var(--paper);border-block:1px solid var(--line)}
+.fig{position:relative;height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Barlow,sans-serif;fill:var(--ink)}
+.flow{stroke-dasharray:14 10;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px;margin-top:28px}
+.figs div{border-top:3px solid var(--ink);padding-top:10px}
+.figs strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(34px,4vw,46px);line-height:1;color:var(--blue);white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:end;margin-bottom:32px}
+.job{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:20px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.when{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:600;white-space:nowrap}
+.where{color:var(--mute);font-size:15px}
+.job h3 small{display:block;font-family:Barlow,sans-serif;font-size:16px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:4px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.feat article{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.feat h4{margin:0 0 6px;font-size:16px;color:var(--blue)}
+.feat p{margin:0;font-size:15px}
+.now{display:inline-block;background:var(--orange);color:#111;font-size:13px;font-weight:600;padding:1px 8px;border-radius:3px;margin-left:8px;vertical-align:middle}
+.projects{background:var(--ink);color:var(--bg)}
+.projects .lead{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.media{position:relative;aspect-ratio:16/10;background:#05080a;overflow:hidden}
+.media video,.media img{display:block;width:100%;height:100%;object-fit:cover}
+.wide{grid-column:1/-1}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.kpis div{border-top:3px solid var(--blue);padding-top:8px}
+.kpis strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:32px;line-height:1.1;color:var(--blue);white-space:nowrap}
+.kpis span{font-size:14px;color:var(--mute)}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.shots figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:720px){.kpis{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cert{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:14px;align-items:center;margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+.cert img{border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.cert p{margin:0;font-size:14px}
+@media(max-width:420px){.cert{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:721px){.proj.wide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.proj.wide .media{aspect-ratio:auto;min-height:340px}}
+.media.trio{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2px}
+.media.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.media.fit img{object-fit:contain;background:#fff}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.links a{color:var(--orange);font-weight:600}
+.gallery figure{margin:0;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.gallery .media{aspect-ratio:4/3}
+.gallery figcaption{padding:10px 14px;font-size:14px;color:var(--mute)}
+.gallery figcaption b{display:block;color:var(--ink);font-size:15px}
+.press{padding:18px;display:flex;flex-direction:column;gap:8px;justify-content:center;aspect-ratio:4/3;background:var(--blue);color:#fff}
+.press strong{font-family:"Barlow Condensed",sans-serif;font-size:26px;line-height:1.1}
+.press a{color:#fff;font-weight:600}
+.gbtns{display:flex;gap:10px;justify-content:flex-end;margin-bottom:12px}
+.gbtns button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.gbtns button:focus-visible{outline:3px solid var(--orange)}
+.proj{display:flex;flex-direction:column;background:color-mix(in srgb,var(--ink) 88%,var(--bg));border-radius:8px;overflow:hidden}
+.proj .slot{aspect-ratio:16/10;border-radius:0;border:0;border-bottom:1.5px dashed color-mix(in srgb,var(--bg) 35%,var(--ink));background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 80%,var(--bg)) 0 10px,transparent 10px 20px);color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.proj .slot svg{stroke:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.proj .slot b{color:var(--bg)}
+.proj .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj p{margin:0;font-size:15px;color:color-mix(in srgb,var(--bg) 85%,var(--ink))}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;border:1px solid color-mix(in srgb,var(--bg) 35%,var(--ink));padding:2px 8px;border-radius:3px;white-space:nowrap}
+.metric{color:var(--orange);font-weight:600}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px}
+.sk{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.sk h3{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--bluef);color:var(--ink);font-size:14px;padding:3px 10px;border-radius:3px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.row{padding:16px 0;border-top:1px solid var(--line)}
+.row h3{font-size:22px}
+.row p{margin:4px 0 0;color:var(--mute)}
+.langs{display:grid;gap:12px;margin-top:8px}
+.lang{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:12px;align-items:center}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue)}
+.lang small{color:var(--mute);white-space:nowrap}
+.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,300px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gallery .slot{aspect-ratio:4/3;scroll-snap-align:start}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+footer{background:var(--blue);color:#fff}
+footer h2{font-size:clamp(36px,5vw,60px)}
+footer a{color:#fff}
+footer .contact{font-size:17px}
+footer .cta.alt{color:#fff;border-color:#fff}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.portrait{max-width:240px;aspect-ratio:1}.photo{order:-1;max-width:150px;aspect-ratio:4/5}.sec-head,.two,.feat{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr);gap:6px}.pgrid{grid-template-columns:minmax(0,1fr)}.fig{height:560px}nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:18px}nav a{flex:none}nav b{flex:none}}
+@media(max-width:420px){.sk{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>M. Alshujaa</b><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Mohammed Abdo Mohammed Musleh Alshujaa</h1>
+    <div class="role">Mechatronics Engineering student · Industrial automation, PLC/SCADA, robotics</div>
+    <p class="lead">Final-year mechatronics engineering student at Sakarya University of Applied Sciences. At MTS Mekatronik, I program Siemens S7-1200 PLCs in TIA Portal V21, verify WinCC Unified SCADA screens, and test PLC-to-SCADA data exchange over OPC UA. I gained one year of robotics and power electronics project experience at ALQUANIX.</p>
+    <p class="lead">My projects include autonomous mobile robots, PCB design, and a ball-balancing robot capstone combining SolidWorks CAD, computer vision, and feedback control. I led a student AI program and served as Sakarya representative and intercity coordinator for Vision 4.0.</p>
+    <div class="contact"><span>Sakarya, Türkiye</span><span>+90 534 822 5426</span><a href="mailto:mohammedabdoalshujaa@gmail.com">mohammedabdoalshujaa@gmail.com</a><a href="https://github.com/mm45561">github.com/mm45561</a></div>
+    <div class="ctas"><a class="cta" href="#contact">Get in touch</a><a class="cta alt" href="#projects">See projects</a></div>
+  </div>
+  <img class="portrait photo" src="media/portrait.webp" alt="Portrait of Mohammed Abdo Mohammed Musleh Alshujaa">
+</div></header>
+
+<section class="band process" aria-label="Career process line"><div class="wrap">
+  <h2>From Ibb to industrial automation</h2>
+  <p class="lead">Study and work drawn as a process line, 2019 to expected graduation in January 2027.</p>
+  <div class="fig" id="pfig"><svg id="pid" role="img" aria-label="Timeline: Ibb University 2019 to 2021, Sakarya University of Applied Sciences from 2022, ScrambleBit 2025, ALQUANIX 2025 to 2026, CyberMorphLab 2026, MTS Mekatronik from September 2026, graduation expected January 2027"></svg></div>
+  <div class="figs">
+    <div><strong>123</strong><span>ladder networks migrated from Schneider Premium to S7-1200</span></div>
+    <div><strong>24</strong><span>SCADA issues documented (13 chemical, 11 chlorine unit)</span></div>
+    <div><strong>≈1 cm</strong><span>AMR docking position error, under 0.3° heading</span></div>
+    <div><strong>4</strong><span>PCB revisions for the Mody desktop robot</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <div class="sec-head"><h2>Engineering and internship experience</h2><p class="lead">Hands-on work across PLC programming, SCADA, redundant architectures, robotics and embedded systems.</p></div>
+
+  <div class="job">
+    <div><div class="when">Sep 2026 – Present<span class="now">Now</span></div><div class="where">Sakarya, Türkiye</div></div>
+    <div>
+      <h3>MTS Mekatronik<small>Natura Otomasyon · Automation and Software Intern (İME)</small></h3>
+      <div class="feat">
+        <article><h4>PLC migration</h4><p>Migrated Schneider Premium filter backwash logic to Siemens S7-1200 in ladder logic (LAD). Prepared bench test scenarios to verify the functional equivalence of the 123-network program.</p></article>
+        <article><h4>SCADA verification</h4><p>Compared WinCC RT Advanced and WinCC Unified screens side by side for the ESKİ Erzurum project, using TIA Portal V21 Openness for detailed verification. Documented 13 issues in the chemical unit and 11 in the chlorine unit.</p></article>
+        <article><h4>Redundant PLC architecture</h4><p>Designed a dual-CPU S7-1500R architecture presenting field PLC data to WinCC Unified over a single OPC UA connection. Tested data transfer, heartbeat and TON-watchdog loss detection, and automatic reconnection in simulation.</p></article>
+        <article><h4>PLC–SCADA integration</h4><p>Tested data transfer from a physical S7-1200 to WinCC Unified via Kepware and DeviceXPlorer. Configured alarm logging and developed reusable pump faceplates.</p></article>
+      </div>
+      <div class="kpis">
+        <div><strong>≈1000×</strong><span>less yearly downtime calculated for the redundant S7-1500R design (8.76 h to about 31.5 s, assuming 99.9% single-CPU availability)</span></div>
+        <div><strong>10 → 1</strong><span>SCADA connections for 10 field PLCs, 90% fewer, through one OPC UA server</span></div>
+        <div><strong>≈5 s</strong><span>link-loss detection in simulation, inside the 6 s design bound, across 8 tests in PLCSIM Advanced V8.0</span></div>
+      </div>
+      <div class="shots">
+        <figure><img src="media/mts-plc-wiring.webp" alt="Wiring a Siemens PLC rack with a screwdriver"><figcaption>Wiring a Siemens PLC rack</figcaption></figure>
+        <figure><img src="media/mts-wire-prep.webp" alt="Stripping and preparing control wires"><figcaption>Preparing control wiring</figcaption></figure>
+        <figure><img src="media/mts-plc-rack.webp" alt="Siemens PLC rack with its power supply inside a cabinet"><figcaption>PLC rack and power supply</figcaption></figure>
+        <figure><img src="media/mts-hmi-panel.webp" alt="Control panel door with a Siemens HMI and push buttons"><figcaption>Operator panel with Siemens HMI</figcaption></figure>
+      </div>
+      <p class="note">Figures from the İME interim report, November 2026.</p>
+    </div>
+  </div>
+
+  <div class="job">
+    <div><div class="when">2026</div><div class="where">Istanbul</div></div>
+    <div><h3>CyberMorphLab Teknoloji ve Mühendislik<small>Mechatronics Engineering Intern</small></h3><p>Analyzed electrical, electronic, and mechanical schematics and helped document system requirements.</p></div>
+  </div>
+  <div class="job">
+    <div><div class="when">2025 – 2026</div><div class="where">Sakarya</div></div>
+    <div><h3>ALQUANIX<small>Robotics and Power Electronics</small></h3><p>Contributed to the development of a robotic hand prototype with two teammates.</p></div>
+  </div>
+  <div class="job">
+    <div><div class="when">2025</div><div class="where">Istanbul</div></div>
+    <div><h3>ScrambleBit Yazılım<small>Robotics Intern</small></h3><p>Contributed to embedded software development, prototype testing, and analysis for robotic systems.</p></div>
+  </div>
+</div></section>
+
+<section class="band projects" id="projects"><div class="wrap">
+  <div class="sec-head"><h2>Selected engineering projects</h2><p class="lead">Simulation, control, hardware design and web development, shown with demo videos and design files.</p></div>
+  <div class="pgrid">
+    <article class="proj wide">
+      <div class="media" style="background:#fff"><img src="media/hygi-rail.webp" alt="CAD model of the Hygi-Rail robot mounted on a handrail, with its distance sensors, switch and charging input labelled" style="object-fit:contain"></div>
+      <div class="body"><h3>Hygi-Rail · Autonomous UVC Handrail Disinfection Robot</h3>
+        <p class="metric">Innovation: a new, original robotic system designed from scratch</p>
+        <p>Mechatronics Engineering Design final project at Sakarya University of Applied Sciences, January 2026. Team: Mohammed Abdo Mohammed Al-Shujaa and Taha Marwan Taha Al-Hetari. Advisor: Dr. Öğr. Üyesi Ayşe Nur Ay Gül.</p>
+        <p>The robot travels along handrails in malls, hospitals and public buildings and disinfects them with UVC light, without contact. Drive wheels with stabilizing wheels keep it on metal rails of 4–6 cm diameter, and end-of-rail sensors make it reverse automatically.</p>
+        <p>Safety is layered: VL53L1X time-of-flight, ultrasonic and IR sensors switch the UVC module off within milliseconds when a hand or person is detected. An ESP32 runs the system and sends status, battery and error alerts over Wi-Fi.</p>
+        <div class="tags"><span>ESP32</span><span>UVC</span><span>VL53L1X ToF</span><span>Ultrasonic and IR sensors</span><span>DC motors</span><span>Wi-Fi alerts</span><span>Li-ion power</span><span>CAD design</span></div>
+      </div>
+    </article>
+    <article class="proj">
+      <div class="media"><video src="media/amr.mp4" poster="media/amr.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo video"></video></div>
+      <div class="body"><h3>GTP AMR Fleet</h3>
+        <p>Developed task and station allocation in Python for three AMRs in Gazebo and tested the allocation logic with pytest. Integrated OpenPLC and FUXA over Modbus TCP.</p>
+        <p class="metric">≈1 cm position error, &lt;0.3° heading error in simulated AprilTag docking</p>
+        <div class="tags"><span>ROS 2</span><span>Nav2</span><span>Gazebo</span><span>OpenPLC</span><span>FUXA</span><span>pytest</span></div>
+        <a href="https://github.com/mm45561" style="color:var(--orange)">On GitHub</a>
+      </div>
+    </article>
+    <article class="proj">
+      <div class="media duo"><video src="media/balanc_ball.mp4" poster="media/balanc_ball.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo video"></video><video src="media/ballance_ball_vid2.mp4" poster="media/ballance_ball_vid2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo video"></video></div>
+      <div class="body"><h3>3-RRS Parallel Ball-Balancing Robot</h3>
+        <p>Capstone project, in progress. Derived the platform’s inverse kinematics, redesigned the servo mounts in SolidWorks, and developed OpenCV ball tracking and PID-based control on a Raspberry Pi 5.</p>
+        <div class="tags"><span>Inverse kinematics</span><span>SolidWorks</span><span>OpenCV</span><span>PID</span><span>Raspberry Pi 5</span></div>
+      </div>
+    </article>
+    <article class="proj">
+      <div class="media"><img src="media/mody-carrier-pcb.webp" alt="3D view of the Mody carrier PCB (rev C) in Altium Designer"></div>
+      <div class="body"><h3>Interactive Desktop Robot (Mody)</h3>
+        <p>Developed the robot’s carrier and head-module adapter PCBs in Altium Designer through four revisions. Completed design-rule checks for the two- and four-layer boards, prepared JLCPCB manufacturing files, and modeled the enclosure in SolidWorks.</p>
+        <div class="tags"><span>Altium Designer</span><span>SolidWorks</span><span>Raspberry Pi</span><span>JLCPCB</span></div>
+      </div>
+    </article>
+    <article class="proj">
+      <div class="media"><img src="media/motor-driver.webp" alt="Hand holding the STM32 board of the breadboard motor driver prototype, with a DC motor and a 12 V bench supply" style="object-position:50% 25%"></div>
+      <div class="body"><h3>DC Motor Position and Speed Control</h3>
+        <p>Control Systems course project with Alzubayr Alnwairah and Abdulrhman Al-Aidaroos, supervised by Dr. Öğr. Üyesi Onur Demirel. The goal is to turn an arm on a brushed DC motor to a set angle and hold it there, using encoder feedback instead of a ready-made servo.</p>
+        <p>The plan uses an STM32 F4 microcontroller, a custom motor driver circuit and a discrete-time PID controller. The closed-loop model was built in MATLAB/Simulink and the driver circuit drafted in Proteus.</p>
+        <div class="tags"><span>STM32</span><span>Encoder feedback</span><span>PID</span><span>Simulink</span><span>Proteus</span><span>Motor driver</span></div>
+      </div>
+    </article>
+    <article class="proj wide">
+      <div class="media"><img src="media/genel-pcb-real.webp" alt="The finished general-purpose PCB powered on, its LCD showing Mohammed Alshujaa and student number G210104593"></div>
+      <div class="body"><h3>Genel Amaçlı PCB (General-Purpose PCB)</h3>
+        <p>Fourth-year assignment for the Industrial Circuit Design (Endüstriyel Devre Tasarımı) course at Sakarya University of Applied Sciences. Designed in Altium Designer with Akram Al Qasemi; both names are on the silkscreen, next to the university logo. The board was manufactured and tested: its LCD shows his name and student number.</p>
+        <p>One side carries a 16-pin LCD header and four push buttons. The other carries the main controller, a crystal, a reset button, box headers and a power stage with a TO-263 regulator and an inductor.</p>
+        <div class="tags"><span>Altium Designer</span><span>Multilayer PCB</span><span>Routing</span><span>3D layout</span><span>Industrial Circuit Design</span></div>
+      </div>
+    </article>
+    <article class="proj wide">
+      <div class="media"><img src="media/kam-home.webp" alt="English home page of kamoffice.com"></div>
+      <div class="body"><h3>KAM · Study in Türkiye guide</h3>
+        <p>Developer and designer of kamoffice.com, a guide for students who want to study in Türkiye. It covers universities, fees, degree recognition, scholarships, exam dates and registration dates.</p>
+        <p class="metric">216 universities in the guide · 6 countries in the recognition guide · 3 languages</p>
+        <div class="tags"><span>Web design</span><span>Web development</span><span>Arabic · English · Türkçe</span></div>
+        <a href="https://kamoffice.com/" style="color:var(--orange)">Visit kamoffice.com</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <div class="sec-head"><h2>Technical skills</h2><p class="lead">Tools and standards used in real projects, from the plant floor to the robot lab.</p></div>
+  <div class="skills" id="skl"></div>
+</div></section>
+
+<section class="band process" id="education"><div class="wrap two">
+  <div>
+    <h2>Education</h2>
+    <div class="row"><h3>Sakarya University of Applied Sciences</h3><p>Bachelor’s program in Mechatronics Engineering · 2022 – Present · Expected graduation January 2027 · Sakarya, Türkiye</p></div>
+    <div class="row"><h3>Ibb University</h3><p>Mechatronics Engineering studies · 2019 – 2021 · Through Year 2 · Yemen</p></div>
+    <div class="row"><h3>Research proposal · Balance Control System for Trucks</h3><p>Proposal for the 2209-A University Students Research Projects Support Programme, spring 2025, advisor Prof. Dr. Adnan Derdiyok. A low-cost system that reads accelerometer, gyroscope and tilt sensors in real time to reduce truck rollover risk.</p></div>
+    <div class="row"><h3>Seminar report · Physiological Signals in Robotic Arm and Hand Control</h3><p>Fall 2025–2026, with Akram Al Qasemi and Abid Ganiyev, advisor Dr. Öğr. Üyesi Ayşe Nur Ay Gül. Covers sEMG and EEG signal capture and processing for controlling robotic limbs.</p></div>
+    <div class="row"><h3>Relevant coursework</h3><p>Occupational Health and Safety and Engineering Standards (Law No. 6331)</p></div>
+    <h2 style="margin-top:32px">Languages</h2>
+    <div class="langs">
+      <div class="lang"><b>Arabic</b><div class="meter"><i style="width:100%"></i></div><small>Native</small></div>
+      <div class="lang"><b>English</b><div class="meter"><i style="width:92%"></i></div><small>Full professional</small></div>
+      <div class="lang"><b>Turkish</b><div class="meter"><i style="width:85%"></i></div><small>C1</small></div>
+    </div>
+  </div>
+  <div id="leadership">
+    <h2>Leadership and competitions</h2>
+    <div class="row"><h3>Yemeni Students’ Union in Türkiye, Sakarya</h3><p>Vice President · Oct 2024 – Oct 2025</p></div>
+    <div class="row"><h3>Vision 4.0 AI Forum · Sakarya</h3><p>Program Director and General Coordinator for Sakarya and Kocaeli · Sep 2025 · Supported by the Tawakkol Karman Foundation</p><p>Organized by the Yemeni Students’ Union branches in Kocaeli and Sakarya, 30 Sep – 2 Oct 2025: more than 80 participants, more than 10 training sessions and workshops, and 8 projects in the final hackathon.</p><div class="links" style="margin-top:6px"><a href="https://belqees.net/socaities/%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D8%AA%D9%88%D9%83%D9%84-%D9%83%D8%B1%D9%85%D8%A7%D9%86-%D8%AA%D8%B1%D8%B9%D9%89-%D9%85%D9%84%D8%AA%D9%82%D9%89-%D8%B1%D8%A4%D9%8A%D8%A9-40-%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8%D9%8A-%D8%B6%D9%85%D9%86-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%AC%D8%B3%D9%88%D8%B1-2025" style="color:var(--blue)">Belqees news article (Arabic)</a><a href="https://www.facebook.com/share/v/17CXgnFGaW/" style="color:var(--blue)">Belqees TV video report</a></div></div>
+    <div class="row"><h3>The Yemen Elite Coalition</h3><p>AI Program Director · Aug 2025 – Aug 2026</p><div class="cert"><img src="media/cert-yec.webp" alt="Yemen Elite Coalition certificate of thanks and appreciation to Engineer Mohammed Al-Shujaa"><p>Certificate of thanks and appreciation for exceptional efforts and outstanding management of the Artificial Intelligence Program, 27 Aug 2025 – 20 Aug 2026. Serial YEA-2026-005.</p></div></div>
+    <div class="row"><h3>TEKNOFEST 2025</h3><p>AutoX, Industrial Automation and Programmable Systems</p></div>
+    <div class="row"><h3>TEKNOFEST 2026</h3><p>ATOM MINDSUB, Advanced Unmanned Underwater Systems</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="gallery"><div class="wrap">
+  <div class="sec-head"><h2>Gallery</h2><p class="lead">Prototypes, CAD models, PCB layouts and press coverage.</p></div>
+  <div class="gbtns"><button id="gp" aria-label="Previous">‹</button><button id="gn" aria-label="Next">›</button></div>
+  <div class="gallery" id="gal"></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Open to automation and robotics roles, and graduate scholarships</h2>
+  <p style="max-width:60ch;margin-top:12px">Graduating January 2027. Based in Sakarya, Türkiye, working in Arabic, Turkish and English.</p>
+  <div class="contact"><span>+90 534 822 5426</span><a href="mailto:mohammedabdoalshujaa@gmail.com">mohammedabdoalshujaa@gmail.com</a><a href="https://github.com/mm45561">github.com/mm45561</a></div>
+  <div class="ctas"><a class="cta" href="mailto:mohammedabdoalshujaa@gmail.com">Email Mohammed</a><a class="cta alt" href="https://github.com/mm45561">GitHub profile</a></div>
+</div></footer>
+
+<script>
+{
+const skills=[
+ ["PLC and automation",["TIA Portal V16–V21","STEP 7","S7-1200","S7-1500R","ET 200SP","LAD","SCL","PLCSIM Advanced","Factory I/O","EcoStruxure Control Expert","OpenPLC"]],
+ ["SCADA and comms",["WinCC Unified","WinCC RT Advanced","OPC UA","Modbus TCP","PROFINET","S7 communication","Kepware KEPServerEX","DeviceXPlorer","ICONICS GENESIS","FUXA"]],
+ ["Robotics and control",["ROS 2","Nav2","Gazebo","RViz","URDF/xacro","SLAM","OpenCV","Inverse kinematics","PID"]],
+ ["Embedded systems",["Raspberry Pi 5","ESP32","STM32","I²C","UART","PWM","Encoders","Servo and DC motor drivers"]],
+ ["Design and software",["SolidWorks","Altium Designer","EPLAN","Abaqus","Python","C/C++","Git","Ubuntu","pytest"]]];
+document.getElementById('skl').innerHTML=skills.map(([h,l])=>`<div class="sk"><h3>${h}</h3><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const gal=[
+ ["i","hygi-rail-sensors","Hygi-Rail robot","Section view with UV-C lamps and IR sensors","fit"],
+ ["i","hygi-rail-alerts","Hygi-Rail phone alerts","Blynk notifications: end of rail reached, hand detected and UVC paused"],
+ ["i","mody-cad-1","Mody desktop robot","Enclosure assembly in SolidWorks","fit"],
+ ["i","mody-cad-3","Mody desktop robot","Rear view with the carrier board slot","fit"],
+ ["i","mody-carrier-pcb","Mody carrier PCB","Rev C, 3D view in Altium Designer"],
+ ["i","genel-pcb-layout","General-purpose PCB","Routed layout, bottom overlay","fit"],
+ ["i","genel-pcb-top","General-purpose PCB","3D top view in Altium Designer","fit"],
+ ["i","kam-guide","KAM guide","Question-led navigation on kamoffice.com"],
+ ["p"],
+ ["v","robotic_hand","Robotic hand prototype","Arm with ultrasonic sensors and articulated fingers"]];
+const g=document.getElementById('gal');
+g.innerHTML=gal.map(([t,n,h,c,f])=>t=="p"?`<figure><div class="press"><strong>Vision 4.0 AI Forum in the news</strong><span>Belqees covered the forum, sponsored by the Tawakkol Karman Foundation.</span><a href="https://www.facebook.com/share/v/17CXgnFGaW/">Watch the TV report</a></div><figcaption><b>Sakarya · Kocaeli, 2025</b>Press coverage</figcaption></figure>`:`<figure><div class="media${f?" fit":""}">${t=="v"?`<video src="media/${n}.mp4" poster="media/${n}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${h}"></video>`:`<img src="media/${n}.webp" alt="${h}">`}</div><figcaption><b>${h}</b>${c}</figcaption></figure>`).join('');
+const step=d=>g.scrollBy({left:d*(g.firstElementChild.offsetWidth+16),behavior:'smooth'});
+document.getElementById('gp').onclick=()=>step(-1);document.getElementById('gn').onclick=()=>step(1);
+g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key=="ArrowRight")step(1);if(e.key=="ArrowLeft")step(-1)});
+
+const st=[
+ {tag:"EDU",n:"01",t:"Ibb University",d:"2019–2021 · Yemen",k:"e"},
+ {tag:"EDU",n:"02",t:"Sakarya Univ. of Applied Sciences",d:"2022 – present",k:"e"},
+ {tag:"ROB",n:"03",t:"ScrambleBit",d:"2025 · Robotics intern",k:"w"},
+ {tag:"ROB",n:"04",t:"ALQUANIX",d:"2025–2026 · Robotic hand",k:"w"},
+ {tag:"MEC",n:"05",t:"CyberMorphLab",d:"2026 · Intern",k:"w"},
+ {tag:"PLC",n:"06",t:"MTS Mekatronik",d:"Sep 2026 – present",k:"n"},
+ {tag:"GRD",n:"07",t:"Graduation",d:"Expected Jan 2027",k:"g"}];
+const s=document.getElementById('pid');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,v=W<620,r=26,N=st.length;
+ let o='';
+ if(!v){
+  const m=70,y=H/2,dx=(W-2*m)/(N-1);
+  o+=`<line x1="10" y1="${y}" x2="${W-10}" y2="${y}" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/>`;
+  o+=`<line class="flow" x1="10" y1="${y}" x2="${m+dx*5}" y2="${y}" stroke="var(--blue)" stroke-width="4"/>`;
+  o+=`<path d="M${W-18} ${y-8}l10 8-10 8" fill="var(--line)"/>`;
+  st.forEach((p,i)=>{
+   const x=m+dx*i,up=i%2==0,ty=up?y-r-54:y+r+30;
+   o+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${up?y-r-14:y+r+12}" stroke="var(--ink)" stroke-width="1"/>`;
+   o+=bub(x,y,p);
+   o+=`<text x="${x}" y="${ty}" text-anchor="middle" font-weight="600" font-size="15">${p.t}</text><text x="${x}" y="${ty+19}" text-anchor="middle" font-size="14" fill="var(--mute)" style="fill:var(--mute)">${p.d}</text>`;
+  });
+ }else{
+  const x=48,m=40,dy=(H-2*m)/(N-1);
+  o+=`<line x1="${x}" y1="8" x2="${x}" y2="${H-8}" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/>`;
+  o+=`<line class="flow" x1="${x}" y1="8" x2="${x}" y2="${m+dy*5}" stroke="var(--blue)" stroke-width="4"/>`;
+  st.forEach((p,i)=>{const y=m+dy*i;o+=bub(x,y,p)+`<text x="${x+r+18}" y="${y-2}" font-weight="600" font-size="16">${p.t}</text><text x="${x+r+18}" y="${y+18}" font-size="14" style="fill:var(--mute)">${p.d}</text>`});
+ }
+ s.innerHTML=o;
+};
+function bub(x,y,p){
+ const c=p.k=="n"?"var(--orange)":p.k=="g"?"var(--bg)":"var(--bg)",sk=p.k=="g"?"var(--mute)":"var(--ink)",da=p.k=="g"?'stroke-dasharray="4 3"':'',tc=p.k=="n"?"#111":"var(--ink)";
+ return `<circle cx="${x}" cy="${y}" r="26" fill="${c}" stroke="${sk}" stroke-width="2" ${da}/><line x1="${x-26}" y1="${y}" x2="${x+26}" y2="${y}" stroke="${sk}" stroke-width="1.2"/><text x="${x}" y="${y-7}" text-anchor="middle" font-size="13" font-weight="600" style="fill:${tc}">${p.tag}</text><text x="${x}" y="${y+17}" text-anchor="middle" font-size="13" style="fill:${tc}">${p.n}</text>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
