@@ -229,6 +229,7 @@ footer .cta.alt{color:#fff;border-color:#fff}
       <div class="media" style="background:#fff"><img src="media/hygi-rail.webp" alt="CAD model of the Hygi-Rail robot mounted on a handrail, with its distance sensors, switch and charging input labelled" style="object-fit:contain"></div>
       <div class="body"><h3>Hygi-Rail · Autonomous UVC Handrail Disinfection Robot</h3>
         <p class="metric">Innovation: a new, original robotic system designed from scratch</p>
+        <dl class="btr"><dt>Built</dt><dd>Designed and built the whole robot together with Taha Marwan Taha Al-Hetari, sharing all of the work.</dd></dl>
         <p>Mechatronics Engineering Design final project at Sakarya University of Applied Sciences, January 2026. Team: Mohammed Abdo Mohammed Al-Shujaa and Taha Marwan Taha Al-Hetari. Advisor: Dr. Öğr. Üyesi Ayşe Nur Ay Gül.</p>
         <p>The robot travels along handrails in malls, hospitals and public buildings and disinfects them with UVC light, without contact. Drive wheels with stabilizing wheels keep it on metal rails of 4–6 cm diameter, and end-of-rail sensors make it reverse automatically.</p>
         <p>Safety is layered: VL53L1X time-of-flight, ultrasonic and IR sensors switch the UVC module off within milliseconds when a hand or person is detected. An ESP32 runs the system and sends status, battery and error alerts over Wi-Fi.</p>
@@ -346,15 +347,15 @@ document.getElementById('skl').innerHTML=skills.map(([h,l])=>`<div class="sk"><h
 
 const gal=[
  ["p"],
- ["i","hygi-rail-sensors","Hygi-Rail robot","Section view with UV-C lamps and IR sensors","fit"],
+ ["v","mts-sorter","Intralogistics line, MTS Mekatronik","Parcel sorter at the Hanlı unit, observed during the internship"],
  ["i","hygi-rail-alerts","Hygi-Rail phone alerts","Blynk notifications: end of rail reached, hand detected and UVC paused"],
+ ["i","hygi-rail-sensors","Hygi-Rail robot","Section view with UV-C lamps and IR sensors","fit"],
+ ["i","genel-pcb-top","General-purpose PCB","3D top view in Altium Designer","fit"],
+ ["i","genel-pcb-layout","General-purpose PCB","Routed layout, bottom overlay","fit"],
+ ["i","mody-carrier-pcb","Mody carrier PCB","Rev C, 3D view in Altium Designer"],
  ["i","mody-cad-1","Mody desktop robot","Enclosure assembly in SolidWorks","fit"],
  ["i","mody-cad-3","Mody desktop robot","Rear view with the carrier board slot","fit"],
- ["i","mody-carrier-pcb","Mody carrier PCB","Rev C, 3D view in Altium Designer"],
- ["i","genel-pcb-layout","General-purpose PCB","Routed layout, bottom overlay","fit"],
- ["i","genel-pcb-top","General-purpose PCB","3D top view in Altium Designer","fit"],
  ["i","kam-guide","KAM guide","Question-led navigation on kamoffice.com"],
- ["v","mts-sorter","Intralogistics line, MTS Mekatronik","Parcel sorter at the Hanlı unit, observed during the internship"],
  ["v","robotic_hand","Robotic hand prototype","Arm with ultrasonic sensors and articulated fingers"]];
 const g=document.getElementById('gal');
 g.innerHTML=gal.map(([t,n,h,c,f])=>t=="p"?`<figure><div class="press"><strong>Vision 4.0 AI Forum in the news</strong><span>Belqees covered the forum, sponsored by the Tawakkol Karman Foundation.</span><a href="https://www.facebook.com/share/v/17CXgnFGaW/">Watch the TV report</a></div><figcaption><b>Sakarya · Kocaeli, 2025</b>Press coverage</figcaption></figure>`:`<figure><div class="media${f?" fit":""}">${t=="v"?`<video src="media/${n}.mp4" poster="media/${n}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${h}"></video>`:`<img src="media/${n}.webp" alt="${h}">`}</div><figcaption><b>${h}</b>${c}</figcaption></figure>`).join('');
